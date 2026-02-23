@@ -1,0 +1,20 @@
+# Compare with LangChain approach 
+#
+# Use LangChain when:
+# - The task is open-ended and creative
+# - You don't know all the steps in advance
+# - Flexibility matters more than consistency
+# - You want the agent to "figure it out" (like our Lab 1 docs Q&A agent)
+#
+# Use LangGraph when:
+# - The process is well-defined with clear steps
+# - You want strict control over the flow and state
+# - Consistency and reliability are crucial
+# - You want to visualize the workflow and state transitions
+#
+# Trade-offs: LangChain is faster to set up but harder to audit; LangGraph requires
+# more boilerplate but every decision is traceable via workflow_path.
+# In Lab 1, the MCP agent freely decided when to call SearchDocsByLangChain with no
+# guaranteed order, which would have been a problem under Bloyce's Protocol rules.
+# LangGraph was the right choice here because the strict intake→validate→investigate→
+# resolve→close sequence is enforced by the graph itself, not hoped for.
